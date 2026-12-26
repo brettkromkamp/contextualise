@@ -46,38 +46,40 @@
                             }}-beta</sup></small></span>
             </a>
 
-            <ul class="nav">
-                <li class="nav-item"><a href="/maps/public" class="nav-link">Public maps</a></li>
-                {% if current_user.is_authenticated %}
-                <li class="nav-item"><a href="/maps" class="nav-link">My maps</a></li>
-                {% endif %}
-                <li class="nav-item"><a href="https://brettkromkamp.com" class="nav-link">Blog</a>
-                </li>
-                <li class="nav-item"><a
-                        href="https://docs.google.com/forms/d/e/1FAIpQLSfI-qbcL_zTKQj9P0MaOvYLngO78IWAtOtmP4jT0DG4skBWLg/viewform?usp=sf_link"
-                        class="nav-link">User feedback</a></li>
-                {% if not current_user.is_authenticated %}
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('security.login') }}">Log in</a>
-                </li>
-                {% endif %}
-                {% if current_user.is_authenticated %}
-                <li class="nav-item"><a href="{{ url_for('security.logout') }}" class="btn btn-outline-primary"
-                        aria-current="page">Log out</a></li>
-                {% else %}
-                <li class="nav-item"><a href="{{ url_for('security.register') }}" class="btn btn-outline-primary"
-                        aria-current="page">Sign up</a></li>
-                {% endif %}
-            </ul>
+            <nav aria-label="Primary">
+                <ul class="nav">
+                    <li class="nav-item"><a href="/maps/public" class="nav-link">Public maps</a></li>
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item"><a href="/maps" class="nav-link">My maps</a></li>
+                    {% endif %}
+                    <li class="nav-item"><a href="https://brettkromkamp.com" class="nav-link">Blog</a>
+                    </li>
+                    <li class="nav-item"><a
+                            href="https://docs.google.com/forms/d/e/1FAIpQLSfI-qbcL_zTKQj9P0MaOvYLngO78IWAtOtmP4jT0DG4skBWLg/viewform?usp=sf_link"
+                            class="nav-link">User feedback</a></li>
+                    {% if not current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('security.login') }}">Log in</a>
+                    </li>
+                    {% endif %}
+                    {% if current_user.is_authenticated %}
+                    <li class="nav-item"><a href="{{ url_for('security.logout') }}" class="btn btn-outline-primary"
+                            aria-current="page">Log out</a></li>
+                    {% else %}
+                    <li class="nav-item"><a href="{{ url_for('security.register') }}" class="btn btn-outline-primary"
+                            aria-current="page">Sign up</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
         </header>
     </div>
     <div class="container py-3">
         <main>
             <div class="contextualise-header p-3 pb-md-4 mx-auto text-center">
-                <p class="display-4 fw-normal text-body-emphasis">
+                <h1 class="display-4 fw-normal text-body-emphasis">
                     <img class="img-fluid" src="{{ url_for('static', filename='contextualise-full-logo.svg') }}"
-                        alt="Contextualise logo" style="width: 550px;">
-                </p>
+                        alt="Contextualise" style="width: 550px;">
+                </h1>
                 <p class="fs-5 text-body-secondary">Contextualise is an effective tool particularly suited for
                     organising information-heavy projects and activities consisting of unstructured and widely diverse
                     data and information resources</p>
@@ -91,17 +93,17 @@
                 </p>
                 <br />
                 {% if maps|length > 0 %}
-                <p class="h5 text-muted text-uppercase">&mdash; SHOWCASE &mdash;</p>
+                <h2 class="h5 text-muted text-uppercase">&mdash; SHOWCASE &mdash;</h2>
                 {% endif %}
             </div>
             <div class="row row-cols-1 row-cols-lg-{{ maps|length }} mb-3">
                 {% for map in maps %}
                 <div class="col mb-4">
-                    <div class="card rounded-3 h-100">
+                    <article class="card rounded-3 h-100">
                         <img src="/static/resources/{{ map.identifier }}/{{ map.image_path }}" class="card-img-top"
                             alt="Topic map: {{ map.name }}">
                         <div class="card-body">
-                            <h5 class="card-title">{{ map.name }}</h5>
+                            <h3 class="card-title h5">{{ map.name }}</h3>
                             <p class="card-text">{{ map.description }}</p>
                         </div>
                         <div class="card-footer">
@@ -110,7 +112,7 @@
                                     class="btn btn-outline-primary my-1 stretched-link">View map</a>
                             </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
                 {% endfor %}
             </div>
@@ -123,7 +125,7 @@
                     <small class="d-block mb-3 text-body-secondary">&copy; 2019–2024 Brett Kromkamp</small>
                 </div>
                 <div class="col-6 col-md">
-                    <h5>Features</h5>
+                    <h2 class="h5">Features</h2>
                     <ul class="list-unstyled text-small">
                         <li class="mb-1"><a class="link-secondary text-decoration-none"
                                 href="https://brettkromkamp.com/posts/knowledge-paths/">Knowledge
@@ -142,7 +144,7 @@
                     </ul>
                 </div>
                 <div class="col-6 col-md">
-                    <h5>Resources</h5>
+                    <h2 class="h5">Resources</h2>
                     <ul class="list-unstyled text-small">
                         <li class="mb-1"><a class="link-secondary text-decoration-none"
                                 href="https://github.com/brettkromkamp/contextualise">Contextualise on
@@ -165,7 +167,7 @@
                     </ul>
                 </div>
                 <div class="col-6 col-md">
-                    <h5>About</h5>
+                    <h2 class="h5">About</h2>
                     <ul class="list-unstyled text-small">
                         <li class="mb-1"><a class="link-secondary text-decoration-none"
                                 href="https://brettkromkamp.com/">Brett Kromkamp</a></li>
